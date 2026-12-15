@@ -1025,9 +1025,9 @@ export const tools: Tool[] = [
         price: "$200",
         priceValue: 200,
         accent: "basic",
-        bestFor: "Shopify stores with 50–100 products that need reliable inventory synchronization and accurate product availability.",
+        bestFor: "Shopify stores with 10–100 products that need reliable inventory synchronization and accurate product availability.",
         features: [
-          "Resource upgrade for 50–100 products",
+          "Resource upgrade for 10–100 products",
           "Inventory synchronization",
           "Sold-out issue resolution",
           "Product availability verification",
