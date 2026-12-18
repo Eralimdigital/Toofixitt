@@ -21,6 +21,7 @@ const ToolDetailPage = () => {
     packages ? (packages.find((p) => p.popular)?.id ?? packages[0].id) : null,
   );
   const selectedPkg: ToolPackage | undefined = packages?.find((p) => p.id === selectedPkgId);
+  const selectedPromotion = selectedPkg?.promotion;
   const selectedPaymentUrl = selectedPkg ? selectedPkg.paymentUrl : tool?.paymentUrl;
   const cartSlug = tool ? (selectedPkg ? `${tool.slug}--${selectedPkg.id}` : tool.slug) : "";
   const displayName = tool ? (selectedPkg ? `${tool.name} — ${selectedPkg.name}` : tool.name) : "";
@@ -145,8 +146,23 @@ const ToolDetailPage = () => {
                               Up to {pkg.productLimit} products optimized
                             </p>
                           )}
-                          <p className="text-3xl font-extrabold text-accent">{pkg.price}</p>
-                           <p className="mb-4 text-xs text-muted-foreground">One-time purchase</p>
+                          <div className="flex items-baseline gap-2">
+                            <p className="text-3xl font-extrabold text-accent">
+                              {pkg.promotion?.price ?? pkg.price}
+                            </p>
+                            {pkg.promotion && (
+                              <span className="text-sm text-muted-foreground line-through">{pkg.price}</span>
+                            )}
+                          </div>
+                          <p className="mb-1 text-xs text-muted-foreground">One-time purchase</p>
+                          {pkg.promotion && (
+                            <div className="mb-4 rounded-lg border border-accent/30 bg-accent/5 p-3 text-xs">
+                              <p className="font-semibold text-accent">Christmas offer · code {pkg.promotion.code}</p>
+                              <p className="mt-1 text-muted-foreground">
+                                Enter at checkout for {pkg.promotion.price} instead of {pkg.price}.
+                              </p>
+                            </div>
+                          )}
                           <p className="mb-4 text-xs text-muted-foreground">{pkg.bestFor}</p>
 
                           <p className="mb-2 text-xs font-semibold text-foreground">What's included</p>
@@ -196,12 +212,28 @@ const ToolDetailPage = () => {
                     <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Order summary</p>
                     <p className="mt-1 font-bold text-foreground">{displayName}</p>
                   </div>
-                  <div className="text-right text-3xl font-extrabold text-accent">{displayPrice}</div>
+                  <div className="text-right">
+                    <div className="text-3xl font-extrabold text-accent">
+                      {selectedPromotion?.price ?? displayPrice}
+                    </div>
+                    {selectedPromotion && (
+                      <>
+                        <p className="text-xs text-muted-foreground line-through">{displayPrice}</p>
+                        <p className="mt-1 text-xs font-semibold text-accent">Code {selectedPromotion.code}</p>
+                      </>
+                    )}
+                  </div>
                 </div>
                 <div className="grid gap-3 text-sm text-muted-foreground">
                   <div className="flex items-center gap-2">
                     <CreditCard className="h-4 w-4 text-accent" />
-                    <span>{selectedPaymentUrl ? "Continue to the secure payment page for this package." : "Secure payment details are confirmed by email."}</span>
+                    <span>
+                      {selectedPromotion
+                        ? `Enter code ${selectedPromotion.code} on the secure payment page to receive the ${selectedPromotion.price} offer.`
+                        : selectedPaymentUrl
+                          ? "Continue to the secure payment page for this package."
+                          : "Secure payment details are confirmed by email."}
+                    </span>
                   </div>
                   <div className="flex items-center gap-2">
                     <ShieldCheck className="h-4 w-4 text-accent" />
@@ -218,7 +250,7 @@ const ToolDetailPage = () => {
                   className="flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-8 py-3.5 text-center text-base font-semibold text-accent-foreground shadow-card transition-all hover:-translate-y-0.5 hover:opacity-90"
                 >
                   <CreditCard className="h-4 w-4" />
-                  Buy Now — Pay Securely
+                  {selectedPromotion ? `Buy Now — enter ${selectedPromotion.code}` : "Buy Now — Pay Securely"}
                 </a>
               ) : (
                 <a
@@ -257,6 +289,11 @@ const ToolDetailPage = () => {
                   <><ShoppingCart className="h-4 w-4 text-accent" /> Add to cart</>
                 )}
               </button>
+              {selectedPromotion && (
+                <p className="mt-2 text-center text-xs text-muted-foreground">
+                  Cart checkout uses standard pricing. Use Buy Now and enter {selectedPromotion.code} for the offer.
+                </p>
+              )}
 
               <div className="mt-4 rounded-lg border border-accent/30 bg-card/80 p-4 shadow-card">
                 <div className="mb-2 flex items-center gap-2 text-sm font-bold text-foreground">

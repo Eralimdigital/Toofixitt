@@ -11,6 +11,11 @@ export interface ToolPackage {
   benefits: string[];
   paymentUrl?: string;
   productLimit?: number;
+  promotion?: {
+    code: string;
+    price: string;
+    priceValue: number;
+  };
 }
 
 export interface Tool {
@@ -415,6 +420,7 @@ export const tools: Tool[] = [
         accent: "basic",
         productLimit: 250,
         paymentUrl: "https://checkout.bachs.io/pay/pl_8d5acc9e2768",
+        promotion: { code: "LAUNCH26", price: "$150", priceValue: 150 },
         bestFor: "For Shopify stores optimizing up to 250 products.",
         features: [
           "Optimize up to 250 product listings",

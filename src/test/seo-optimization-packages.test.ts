@@ -12,7 +12,24 @@ describe("SEO Optimization packages", () => {
       priceValue: 250,
       productLimit: 250,
       paymentUrl: "https://checkout.bachs.io/pay/pl_8d5acc9e2768",
+      promotion: { code: "LAUNCH26", price: "$150", priceValue: 150 },
     });
+  });
+
+  it("limits the LAUNCH26 $150 offer to Basic SEO Optimization", () => {
+    const promotions = tools.flatMap((tool) =>
+      (tool.packages ?? [])
+        .filter((pkg) => pkg.promotion)
+        .map((pkg) => ({ toolSlug: tool.slug, packageId: pkg.id, promotion: pkg.promotion })),
+    );
+
+    expect(promotions).toEqual([
+      {
+        toolSlug: "seo-optimization-tool",
+        packageId: "basic",
+        promotion: { code: "LAUNCH26", price: "$150", priceValue: 150 },
+      },
+    ]);
   });
 
   it("sets Professional at $350 for up to 500 products with its provided payment link", () => {
