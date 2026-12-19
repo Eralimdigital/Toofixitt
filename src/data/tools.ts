@@ -1031,6 +1031,7 @@ export const tools: Tool[] = [
         price: "$200",
         priceValue: 200,
         accent: "basic",
+        paymentUrl: "https://checkout.bachs.io/pay/pl_f88f8d497ad9",
         bestFor: "Shopify stores with 10–100 products that need reliable inventory synchronization and accurate product availability.",
         features: [
           "Resource upgrade for 10–100 products",
@@ -1057,6 +1058,7 @@ export const tools: Tool[] = [
         price: "$350",
         priceValue: 350,
         accent: "pro",
+        paymentUrl: "https://checkout.bachs.io/pay/pl_b30b744ada19",
         popular: true,
         bestFor: "Growing Shopify stores with 101–300 products that require additional resources to maintain inventory accuracy.",
         features: [
@@ -1084,6 +1086,7 @@ export const tools: Tool[] = [
         price: "$550",
         priceValue: 550,
         accent: "premium",
+        paymentUrl: "https://checkout.bachs.io/pay/pl_953a8af1fd1f",
         bestFor: "Established Shopify stores with 301–600+ products that require maximum inventory stability and scalability.",
         features: [
           "Everything in Professional",
